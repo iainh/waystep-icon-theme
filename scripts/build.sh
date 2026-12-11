@@ -1,0 +1,79 @@
+#!/bin/sh
+# Builds the WayStep icon theme into $1 from vendor/faba, vendor/tango and
+# vendor/moka.
+#
+# Faba gives the theme its look; its folders are recoloured from lavender to
+# tan. Moka, which Faba was drawn as a base for, fills in the icons Faba
+# leaves out, such as executables, but never replaces one the theme
+# has. The trash comes from Tango.
+set -e
+
+out=${1:-build/WayStep}
+here=$(cd "$(dirname "$0")/.." && pwd)
+faba=$here/vendor/faba/Faba
+moka=$here/vendor/moka/Moka
+tango=$here/vendor/tango/Tango
+
+# Faba's folder colours, and the tans that replace them: front top, front
+# bottom, back top, back bottom.
+FOLDER_COLOURS=${FOLDER_COLOURS:-"f1e6f4=fde3ae c9bcce=e0b46e d5cbd7=e8c48a d9bfdf=d6a95e"}
+
+rm -rf "$out"
+mkdir -p "$(dirname "$out")"
+cp -a "$faba" "$out"
+
+sed -i -e 's/^Name=.*/Name=WayStep/' \
+	-e 's/^Comment=.*/Comment=Icons for the WayStep desktop, from Faba and Moka/' \
+	-e 's/^Inherits=.*/Inherits=Adwaita,hicolor/' "$out/index.theme"
+
+# Recolour the folders. Only folder icons use these colours.
+sed_args=
+for pair in $FOLDER_COLOURS; do
+	sed_args="$sed_args -e s/#${pair%=*}/#${pair#*=}/Ig"
+done
+grep -rli --include='*.svg' -e f1e6f4 -e c9bcce -e d5cbd7 -e d9bfdf "$out" |
+	xargs sed -i $sed_args
+
+# Faba's 64 and 96 px special folders are copies of the plain folder; the
+# 48 px ones have their emblems, so use those, scaled up.
+for s in 64 96; do
+	plain=$out/${s}x$s/places/folder.svg
+	for f in "$out/${s}x$s/places/"*.svg; do
+		b=$(basename "$f")
+		if [ ! -L "$f" ] && [ "$b" != folder.svg ] && [ -f "$out/48x48/places/$b" ] &&
+			cmp -s "$f" "$plain"; then
+			cp "$out/48x48/places/$b" "$f"
+		fi
+	done
+done
+
+# Tango's trash, which Faba lacks: its hand-drawn small sizes, and its SVG
+# at the larger ones.
+for s in 16 24 32; do
+	cp -a "$tango/${s}x$s/." "$out/${s}x$s/"
+done
+for s in 48 64 96 256; do
+	cp -a "$tango/scalable/." "$out/${s}x$s/"
+done
+
+# Moka's icons for names the theme has at no size.
+names=$(mktemp)
+trap 'rm -f "$names"' EXIT
+find "$out" \( -name '*.svg' -o -name '*.png' \) | sed 's|.*/||; s|\.[^.]*$||' | sort -u >"$names"
+(cd "$moka" && find . \( -type f -o -type l \) -name '*.png') | while read -r f; do
+	n=$(basename "$f" .png)
+	grep -qxF "$n" "$names" && continue
+	mkdir -p "$out/$(dirname "$f")"
+	cp -a "$moka/$f" "$out/$f"
+done
+# Moka's aliases for icons the theme has as SVG point to those.
+find "$out" -xtype l | while read -r l; do
+	t=$(readlink "$l")
+	d=$(dirname "$l")
+	if [ -f "$d/${t%.png}.svg" ]; then
+		ln -sf "${t%.png}.svg" "${l%.png}.svg"
+	fi
+	rm "$l"
+done
+
+gtk-update-icon-cache -qf "$out" 2>/dev/null || true
