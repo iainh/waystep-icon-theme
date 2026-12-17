@@ -18,6 +18,13 @@ come from Moka, which was drawn on top of Faba; the build never lets Moka
 replace an icon the theme already has. Anything neither has
 comes from Adwaita, then hicolor.
 
+Neither has icons for two of the Control Centre's sections, so `extras`
+draws them as Faba draws its preference badges: Appearance
+(`preferences-desktop-theme`), a paintbrush on purple, and Default Apps
+(`preferences-desktop-default-applications`), three programs and a tick on
+green. It also gives Faba's notifications bell the name
+`preferences-desktop-notification`, which GNOME uses.
+
 ## Build and install
 
     make              # builds build/WayStep
@@ -50,8 +57,8 @@ back bottom) to new ones:
 
 Faba and Moka are by Sam Hewitt and others (see each `AUTHORS`). Their
 icons are licensed under the Creative Commons Attribution-ShareAlike 4.0
-licence, so the built theme is too; see `LICENSE_CC-BY-SA` in each. Tango's
-icons are dedicated to the public domain under CC0 1.0; see
-`vendor/tango/copyright`. The scripts here are
+licence, so the built theme and the icons in `extras` are too; see
+`LICENSE_CC-BY-SA` in each. Tango's icons are dedicated to the public
+domain under CC0 1.0; see `vendor/tango/copyright`. The scripts here are
 free software under the GNU General Public License, version 3 or later,
 like Faba's and Moka's own scripts (`LICENSE_GPL`).

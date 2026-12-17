@@ -1,6 +1,6 @@
 #!/bin/sh
-# Builds the WayStep icon theme into $1 from vendor/faba, vendor/tango and
-# vendor/moka.
+# Builds the WayStep icon theme into $1 from vendor/faba, vendor/tango,
+# vendor/moka and extras.
 #
 # Faba gives the theme its look; its folders are recoloured from lavender to
 # tan. Moka, which Faba was drawn as a base for, fills in the icons Faba
@@ -46,6 +46,10 @@ for s in 64 96; do
 		fi
 	done
 done
+
+# WayStep's own icons for settings Faba has no icon for, drawn as Faba's
+# preference badges, and other names for Faba's.
+cp -a "$here/extras/." "$out/"
 
 # Tango's trash, which Faba lacks: its hand-drawn small sizes, and its SVG
 # at the larger ones.
