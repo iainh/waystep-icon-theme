@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- open-menu: three bars, the menu of a program's commands, drawn as Faba
+     draws format-justify-fill's (Faba's own open-menu is its gear).
+     CC BY-SA 4.0, like Faba. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16" version="1.1">
+  <defs>
+    <linearGradient id="fill" x1="0" y1="15" x2="0" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#555555"/>
+      <stop offset="1" stop-color="#666666"/>
+    </linearGradient>
+    <g id="bar">
+      <rect x="2.5" y="0.5" width="11" height="2" fill="url(#fill)" stroke="#000" stroke-opacity="0.61"/>
+    </g>
+  </defs>
+  <use xlink:href="#bar" y="2"/>
+  <use xlink:href="#bar" y="7"/>
+  <use xlink:href="#bar" y="12"/>
+</svg>

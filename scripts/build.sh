@@ -48,7 +48,23 @@ for s in 64 96; do
 done
 
 # WayStep's own icons for settings Faba has no icon for, drawn as Faba's
-# preference badges, and other names for Faba's.
+# preference badges, other names for Faba's, and icons that replace
+# Faba's. Those may be links, as open-menu is to Faba's gear at most sizes,
+# which cp would write through, so they go first. Where other names link
+# to one, such as document-properties to open-menu at 24 px, those names
+# keep the icon they had as a copy.
+(cd "$here/extras" && find . ! -type d) | while read -r f; do
+	if [ -f "$out/$f" ] && [ ! -L "$out/$f" ]; then
+		b=$(basename "$f")
+		find "$out/$(dirname "$f")" -maxdepth 1 -type l | while read -r l; do
+			if [ "$(readlink "$l")" = "$b" ]; then
+				rm "$l"
+				cp "$out/$f" "$l"
+			fi
+		done
+	fi
+	rm -f "$out/$f"
+done
 cp -a "$here/extras/." "$out/"
 
 # Tango's trash, which Faba lacks: its hand-drawn small sizes, and its SVG

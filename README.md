@@ -25,6 +25,13 @@ draws them as Faba draws its preference badges: Appearance
 green. It also gives Faba's notifications bell the name
 `preferences-desktop-notification`, which GNOME uses.
 
+Faba draws `open-menu` as its gear, which is `document-properties`, but
+programs ask for `open-menu` for the button that opens their menu of
+commands, as in Firefox, and other themes draw three lines. So `extras`
+draws three bars at 16, 24 and 48 px, as Faba draws
+`format-justify-fill`. `document-properties` and `application-menu` keep
+the gear.
+
 ## Build and install
 
     make              # builds build/WayStep
