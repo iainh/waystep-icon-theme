@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Login Items: a list with two items ticked, on an orange badge, drawn
+     as Faba draws its preference badges.
+     CC BY-SA 4.0, like Faba. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" version="1.1">
+  <defs>
+    <linearGradient id="disc" x1="0" y1="4.5" x2="0" y2="43.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ee9a5e"/>
+      <stop offset="1" stop-color="#d2692c"/>
+    </linearGradient>
+    <g id="glyph">
+      <path d="M 12,16.2 13.8,14.4 15.8,16.4 19.6,12.6 21.4,14.4 15.8,20 Z"/>
+      <path d="M 12,24.2 13.8,22.4 15.8,24.4 19.6,20.6 21.4,22.4 15.8,28 Z"/>
+      <path d="M 13,30 H 19 V 36 H 13 Z M 15,32 V 34 H 17 V 32 Z" fill-rule="evenodd"/>
+      <rect x="24" y="15" width="12" height="3"/>
+      <rect x="24" y="23" width="12" height="3"/>
+      <rect x="24" y="31" width="12" height="3"/>
+    </g>
+  </defs>
+  <path d="M 24,5 C 12.96,5 4,13.96 4,25 4,36.04 12.96,45 24,45 35.04,45 44,36.04 44,25 44,13.96 35.04,5 24,5 z" opacity="0.05" stroke="#000" stroke-width="2"/>
+  <path d="M 24,5 C 12.96,5 4,13.96 4,25 4,36.04 12.96,45 24,45 35.04,45 44,36.04 44,25 44,13.96 35.04,5 24,5 z" opacity="0.1" stroke="#000"/>
+  <path d="M 24,5 C 12.96,5 4,13.96 4,25 4,36.04 12.96,45 24,45 35.04,45 44,36.04 44,25 44,13.96 35.04,5 24,5 z" opacity="0.2"/>
+  <circle cx="24" cy="24" r="19.5" fill="url(#disc)"/>
+  <path d="M 24,5 C 13.5,5 5,13.5 5,24 5,24.17 5.03,24.33 5.03,24.5 5.3,14.24 13.67,6 24,6 34.33,6 42.7,14.24 42.97,24.5 42.97,24.33 43,24.17 43,24 43,13.5 34.5,5 24,5 z" fill="#fff" opacity="0.4"/>
+  <circle cx="24" cy="24" r="19.5" fill="none" stroke="#8a3f14" opacity="0.91"/>
+  <path d="M 24,43 C 13.5,43 5,34.5 5,24 5,23.83 5.03,23.67 5.03,23.5 5.3,33.76 13.67,42 24,42 34.33,42 42.7,33.76 42.97,23.5 42.97,23.67 43,23.83 43,24 43,34.5 34.5,43 24,43 z" fill="#fff" opacity="0.1"/>
+  <use href="#glyph" transform="translate(0,1)" opacity="0.2"/>
+  <use href="#glyph" fill="#fff"/>
+</svg>
