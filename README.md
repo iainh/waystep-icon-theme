@@ -9,7 +9,8 @@ are drawn with for tans close to Red Hat's Bluecurve folders; nothing else
 in Faba uses those colours, so the emblems on special folders keep theirs.
 Faba's 64 and 96 px special folders (Home, Music, Downloads and so on) are
 plain folders upstream, so the build uses the 48 px ones, which are SVG and
-have their emblems, at those sizes too.
+have their emblems, at those sizes too, and the 48 px plain folder with them
+so that all folders have one shape.
 
 Faba is a base set and leaves out some icons a file manager needs. The
 trash comes from Tango, whose style Faba follows: its hand-drawn 16, 24 and

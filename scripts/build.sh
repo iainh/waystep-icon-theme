@@ -46,6 +46,11 @@ for s in 64 96; do
 		fi
 	done
 done
+# The plain folder is drawn larger and lower there than the special ones, so
+# it comes from the 48 px one too, and all folders match.
+for s in 64 96; do
+	cp "$out/48x48/places/folder.svg" "$out/${s}x$s/places/folder.svg"
+done
 
 # WayStep's own icons for settings Faba has no icon for, drawn as Faba's
 # preference badges, other names for Faba's, and icons that replace
