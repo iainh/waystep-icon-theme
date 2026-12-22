@@ -12,6 +12,9 @@ plain folders upstream, so the build uses the 48 px ones, which are SVG and
 have their emblems, at those sizes too, and the 48 px plain folder with them
 so that all folders have one shape.
 
+Faba's desktop is a blue screen; the build draws it as a tan folder too,
+with a screen from `emblems` on it.
+
 Faba is a base set and leaves out some icons a file manager needs. The
 trash comes from Tango, whose style Faba follows: its hand-drawn 16, 24 and
 32 px icons, and its SVG at larger sizes. The rest, such as executables,

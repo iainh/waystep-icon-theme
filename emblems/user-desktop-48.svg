@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48">
+<g fill-rule="evenodd">
+  <path d="M 16,20 H 32 C 32.55,20 33,20.45 33,21 V 31 C 33,31.55 32.55,32 32,32 H 26 V 34 H 29 V 35 H 19 V 34 H 22 V 32 H 16 C 15.45,32 15,31.55 15,31 V 21 C 15,20.45 15.45,20 16,20 Z M 16,21 V 31 H 32 V 21 Z M 23,32 V 34 H 25 V 32 Z" transform="translate(0,1)" fill="#fff" opacity="0.3"/>
+  <path d="M 16,20 H 32 C 32.55,20 33,20.45 33,21 V 31 C 33,31.55 32.55,32 32,32 H 26 V 34 H 29 V 35 H 19 V 34 H 22 V 32 H 16 C 15.45,32 15,31.55 15,31 V 21 C 15,20.45 15.45,20 16,20 Z M 16,21 V 31 H 32 V 21 Z M 23,32 V 34 H 25 V 32 Z" opacity="0.4"/>
+</g>
+</svg>

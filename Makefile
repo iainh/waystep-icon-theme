@@ -20,7 +20,7 @@ endif
 
 all: $(THEME)/index.theme
 
-$(THEME)/index.theme: scripts/build.sh $(shell find vendor extras -type f)
+$(THEME)/index.theme: scripts/build.sh $(shell find vendor emblems extras -type f)
 	FOLDER_COLOURS="$(FOLDER_COLOURS)" sh scripts/build.sh $(THEME)
 
 install: all

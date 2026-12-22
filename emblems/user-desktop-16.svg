@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16">
+<g fill-rule="evenodd">
+  <path d="M 4,7 H 12 V 12 H 9 V 13 H 10 V 14 H 6 V 13 H 7 V 12 H 4 Z" transform="translate(0,1)" fill="#fff" opacity="0.3"/>
+  <path d="M 4,7 H 12 V 12 H 9 V 13 H 10 V 14 H 6 V 13 H 7 V 12 H 4 Z" opacity="0.4"/>
+</g>
+</svg>

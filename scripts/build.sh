@@ -1,6 +1,6 @@
 #!/bin/sh
 # Builds the WayStep icon theme into $1 from vendor/faba, vendor/tango,
-# vendor/moka and extras.
+# vendor/moka, emblems and extras.
 #
 # Faba gives the theme its look; its folders are recoloured from lavender to
 # tan. Moka, which Faba was drawn as a base for, fills in the icons Faba
@@ -33,6 +33,15 @@ for pair in $FOLDER_COLOURS; do
 done
 grep -rli --include='*.svg' -e f1e6f4 -e c9bcce -e d5cbd7 -e d9bfdf "$out" |
 	xargs sed -i $sed_args
+
+# Faba's desktop is a bright blue screen among the tan folders. Draw it as a
+# special folder instead: the plain folder with a screen as its emblem.
+for s in 16 32 48; do
+	{
+		sed '/<\/svg>/d' "$out/${s}x$s/places/folder.svg"
+		sed 1d "$here/emblems/user-desktop-$s.svg"
+	} >"$out/${s}x$s/places/user-desktop.svg"
+done
 
 # Faba's 64 and 96 px special folders are copies of the plain folder; the
 # 48 px ones have their emblems, so use those, scaled up.
