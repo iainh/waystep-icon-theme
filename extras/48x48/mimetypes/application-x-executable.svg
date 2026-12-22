@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- application-x-executable: a gear on a plate in WayStep's slate, shaped
+     like Faba's application-x-desktop. CC BY-SA 4.0, like Faba. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" version="1.1">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="4" x2="0" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8080a4"/>
+      <stop offset="1" stop-color="#505075"/>
+    </linearGradient>
+    <path id="gear" d="M 21.78,14.76 21.97,11.16 26.03,11.16 26.22,14.76 28.96,15.90 31.64,13.48 34.52,16.36 32.10,19.04 33.24,21.78 36.84,21.97 36.84,26.03 33.24,26.22 32.10,28.96 34.52,31.64 31.64,34.52 28.96,32.10 26.22,33.24 26.03,36.84 21.97,36.84 21.78,33.24 19.04,32.10 16.36,34.52 13.48,31.64 15.90,28.96 14.76,26.22 11.16,26.03 11.16,21.97 14.76,21.78 15.90,19.04 13.48,16.36 16.36,13.48 19.04,15.90 Z M 24,19 A 5,5 0 1 0 24,29 5,5 0 1 0 24,19 Z" fill-rule="evenodd"/>
+  </defs>
+  <rect x="4" y="5" width="40" height="40" rx="4" opacity="0.2"/>
+  <rect x="4.5" y="4.5" width="39" height="39" rx="3.5" fill="url(#plate)" stroke="#2f2f4c"/>
+  <rect x="5.5" y="5.5" width="37" height="37" rx="2.5" fill="none" stroke="#fff" opacity="0.2"/>
+  <use href="#gear" transform="translate(0,1)" opacity="0.25"/>
+  <use href="#gear" fill="#f2f2f6"/>
+</svg>
