@@ -90,6 +90,16 @@ for s in 48 64 96 256; do
 	cp -a "$tango/scalable/." "$out/${s}x$s/"
 done
 
+# Faba draws these file types one way at 48 px and another at 32 and 64,
+# so a file changed its icon between the file manager's icon and list
+# views. Use the 48 px drawing, which is SVG, at all three.
+for s in 32 64; do
+	for n in application-pdf audio-x-generic package-x-generic video-x-generic; do
+		rm "$out/${s}x$s/mimetypes/$n.png"
+		cp "$out/48x48/mimetypes/$n.svg" "$out/${s}x$s/mimetypes/$n.svg"
+	done
+done
+
 # Moka's icons for names the theme has at no size.
 names=$(mktemp)
 trap 'rm -f "$names"' EXIT
